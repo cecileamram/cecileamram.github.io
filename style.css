@@ -446,6 +446,136 @@ section {
     margin: 0;
 }
 
+/* --- Pyramid carousel: center photo full size, neighbors tucked under --- */
+.salon-photos {
+    padding-top: 1.2rem;
+    padding-bottom: 2.2rem;
+    padding-left: 4%;
+    padding-right: 4%;
+}
+
+.pyramid {
+    position: relative;
+    max-width: 980px;
+    margin: 0 auto;
+    user-select: none;
+    touch-action: pan-y;
+}
+
+.pyramid-stage {
+    position: relative;
+    height: var(--stage-h, 440px);
+    margin: 0 3.2rem;
+}
+
+.pyramid-card {
+    position: absolute;
+    width: var(--card-w, 300px);
+    aspect-ratio: 3 / 4;
+    left: 50%;
+    top: 50%;
+    margin: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #f3ecdf;
+    border: 6px solid rgba(255, 252, 246, 0.96);
+    box-shadow: 0 14px 28px rgba(26, 42, 64, 0.14);
+    z-index: var(--z, 1);
+    opacity: var(--o, 0);
+    filter: brightness(var(--b, 0.7));
+    transform: translate(-50%, -50%) translateX(var(--x, 0px)) scale(var(--s, 0.7));
+    transition: transform 550ms ease, opacity 550ms ease, filter 550ms ease;
+    cursor: pointer;
+}
+
+.pyramid-card.is-instant {
+    transition: none;
+}
+
+.pyramid-card img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    pointer-events: none;
+}
+
+.pyramid-nav {
+    position: absolute;
+    top: calc(var(--stage-h, 440px) / 2);
+    transform: translateY(-50%);
+    z-index: 40;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(197, 160, 89, 0.85);
+    background: rgba(252, 249, 242, 0.94);
+    color: var(--color-navy);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(26, 42, 64, 0.12);
+}
+
+.pyramid-prev { left: 0; }
+.pyramid-next { right: 0; }
+
+.pyramid-nav:hover,
+.pyramid-nav:focus-visible {
+    background: var(--color-navy);
+    color: var(--color-white);
+    outline: none;
+}
+
+.pyramid-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 0.85rem;
+}
+
+.pyramid-dot {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+}
+
+.pyramid-dot::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(197, 160, 89, 0.55);
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.pyramid-dot.is-active::before {
+    background: var(--color-red);
+    transform: translate(-50%, -50%) scale(1.25);
+}
+
+.pyramid-dot:focus-visible {
+    outline: 2px solid var(--color-navy);
+    outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pyramid-card {
+        transition: none;
+    }
+}
+
 /* --- Visual Why It Matters Section --- */
 .why-grid-visual {
     display: grid;
@@ -1126,6 +1256,31 @@ footer {
     border-top: 1px solid var(--color-gold);
 }
 
+/* Four community logos, equal size, one line */
+.hero-trusted-logos .logo-row {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.hero-trusted-logos .logo-row img {
+    flex: 0 0 calc((100% - 2.25rem) / 4);
+    width: calc((100% - 2.25rem) / 4);
+    height: auto;
+    aspect-ratio: 400 / 180;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 8px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.freedom-logo {
+    background: #ffffff;
+    box-sizing: border-box;
+    padding: 4px 6px;
+}
+
 /* ==========================================================================
    Responsive Breakpoints & Mobile Optimization
    ========================================================================== */
@@ -1203,12 +1358,16 @@ footer {
         text-align: center;
     }
 
-    .hero-trusted-logos div {
+    .hero-trusted-logos .logo-row {
         justify-content: center;
+        gap: 0.45rem;
     }
 
-    .hero-trusted-logos img {
-        height: 48px !important;
+    .hero-trusted-logos .logo-row img,
+    .hero-trusted-logos img.freedom-logo {
+        flex-basis: calc((100% - 1.35rem) / 4);
+        width: calc((100% - 1.35rem) / 4) !important;
+        height: auto !important;
     }
 
     .about-container {
@@ -1237,5 +1396,23 @@ footer {
     .booking-section {
         padding: 2.5rem 1.5rem;
         border-radius: 20px;
+    }
+
+    .salon-photos {
+        padding: 0.6rem 3% 1.2rem;
+    }
+
+    .pyramid-stage {
+        margin: 0 2.4rem;
+    }
+
+    .pyramid-card {
+        border-width: 4px;
+        border-radius: 12px;
+    }
+
+    .pyramid-nav {
+        width: 36px;
+        height: 36px;
     }
 }

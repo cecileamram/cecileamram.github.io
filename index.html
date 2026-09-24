@@ -8,7 +8,7 @@
     <meta name="description"
         content="Engaging, sensory, and easy-to-host French cultural sessions designed to bring residents a little trip to France.">
     <link rel="icon" type="image/png" href="assets/images/logo.png">
-    <link rel="stylesheet" href="style.css?v=50">
+    <link rel="stylesheet" href="style.css?v=69">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
@@ -83,10 +83,11 @@
                     <span style="display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; color: var(--color-navy); margin-bottom: 0.8rem; opacity: 0.85;">
                         Trusted by Senior Living Communities:
                     </span>
-                    <div style="display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap;">
-                        <img src="assets/images/american_house_logo.svg" alt="American House Senior Living Communities" style="height: 60px; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.08);">
-                        <img src="assets/images/royal_palms_logo.svg" alt="Royal Palms Senior Living" style="height: 60px; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.08);">
-                        <img src="assets/images/arbor_terrace_logo.svg" alt="Arbor Terrace Citrus Park" style="height: 60px; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.08);">
+                    <div class="logo-row">
+                        <img src="assets/images/american_house_logo.svg" alt="American House Senior Living Communities">
+                        <img src="assets/images/royal_palms_logo.svg" alt="Royal Palms Senior Living">
+                        <img src="assets/images/arbor_terrace_logo.svg" alt="Arbor Terrace Citrus Park">
+                        <img class="freedom-logo" src="assets/images/freedom_square_logo.png" alt="Freedom Square of Seminole, Senior Living in Seminole, FL">
                     </div>
                 </div>
             </div>
@@ -119,6 +120,55 @@
                     <h3>Zero Staff Prep</h3>
                     <p>Fully prepared and designed to fit naturally into your calendar.</p>
                 </div>
+            </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <section id="salon-photos" class="salon-photos" aria-label="Photos from French Salon sessions">
+            <div class="pyramid" data-salon-pyramid>
+                <div class="pyramid-stage">
+                    <figure class="pyramid-card">
+                        <img src="assets/images/salon/paris.jpg" alt="A French Salon table set beneath a screen reading French Salon, with French flags and street signs for Sacré-Cœur and the Champs-Élysées." draggable="false">
+                    </figure>
+                    <figure class="pyramid-card">
+                        <img src="assets/images/salon/bordeaux.jpg" alt="A red tablecloth set with grapes, canelés, a bottle of wine, and three French Salon mystery aroma jars." draggable="false">
+                    </figure>
+                    <figure class="pyramid-card">
+                        <img src="assets/images/salon/provence.jpg" alt="A lavender cloth arranged with roses, lemonade, shortbread, and perfume blotters for a Provence session." draggable="false">
+                    </figure>
+                    <figure class="pyramid-card">
+                        <img src="assets/images/salon/normandy.jpg" alt="Shells, sea glass, shortbread, and a Normandy guidebook laid out for a French Salon session." draggable="false">
+                    </figure>
+                    <figure class="pyramid-card">
+                        <img src="assets/images/salon/matisse.jpg" alt="A facilitator holding a colorful paper cut-out in front of a screen showing a Matisse portrait." draggable="false">
+                    </figure>
+                    <figure class="pyramid-card">
+                        <img src="assets/images/salon/group.jpg" alt="Residents and hosts in berets and striped shirts gathered for a French Salon session." draggable="false">
+                    </figure>
+                    <figure class="pyramid-card">
+                        <img src="assets/images/salon/crepes.jpg" alt="Crêpes cooking on a round griddle beside a bowl of batter." draggable="false">
+                    </figure>
+                    <figure class="pyramid-card">
+                        <img src="assets/images/salon/eiffel.jpg" alt="A resident holding a small Eiffel Tower charm at a French Salon table." draggable="false">
+                    </figure>
+                    <figure class="pyramid-card">
+                        <img src="assets/images/salon/lobster.jpg" alt="A resident in a white jacket with a lobster pin and a French flag in the background." draggable="false">
+                    </figure>
+                    <figure class="pyramid-card">
+                        <img src="assets/images/salon/residents.jpg" alt="Residents in red berets seated together during a French Salon session." draggable="false">
+                    </figure>
+                    <figure class="pyramid-card">
+                        <img src="assets/images/salon/bingo.jpg" alt="Residents at a table with a French bingo card, flags, and a screen behind them." draggable="false">
+                    </figure>
+                </div>
+                <button type="button" class="pyramid-nav pyramid-prev" data-pyramid-prev aria-label="Previous photo">
+                    <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="pyramid-nav pyramid-next" data-pyramid-next aria-label="Next photo">
+                    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                </button>
+                <div class="pyramid-dots" role="tablist" aria-label="Choose a photo"></div>
             </div>
         </section>
 
@@ -219,7 +269,7 @@
                 style="color: inherit; text-decoration: none;">Contact: contact@french-salon.com</a></p>
     </footer>
 
-    <script src="main.js?v=50"></script>
+    <script src="main.js?v=71"></script>
 </body>
 
 </html>

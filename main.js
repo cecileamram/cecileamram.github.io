@@ -164,6 +164,181 @@ function initApp() {
         });
     }
 
+    /* ==========================================================================
+       4. Pyramid carousel: center photo on top, neighbors tucked underneath
+       Visible window moves 1 2 3 → 2 3 4 → 3 4 1 …
+       ========================================================================== */
+    const pyramid = document.querySelector('[data-salon-pyramid]');
+    if (pyramid) {
+        const stage = pyramid.querySelector('.pyramid-stage');
+        const cards = Array.from(pyramid.querySelectorAll('.pyramid-card'));
+        const dotsEl = pyramid.querySelector('.pyramid-dots');
+        const count = cards.length;
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const INTERVAL = 3000;
+        let index = 1;
+        let timer = null;
+        let hovering = false;
+        const previousOffset = new Array(count).fill(null);
+
+        cards.forEach((card, i) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'pyramid-dot';
+            dot.setAttribute('role', 'tab');
+            dot.setAttribute('aria-label', 'Show photo ' + (i + 1) + ' of ' + count);
+            dot.addEventListener('click', () => goTo(i));
+            dotsEl.appendChild(dot);
+            card.addEventListener('click', () => {
+                if (i !== index) goTo(i);
+            });
+        });
+        const dots = Array.from(dotsEl.children);
+
+        function placeOf(i, active) {
+            return ((i - active) % count + count) % count;
+        }
+
+        function metrics() {
+            const cardW = Math.min(300, Math.max(132, stage.clientWidth * 0.38));
+            stage.style.setProperty('--card-w', cardW + 'px');
+            const stageH = Math.round(cardW * 4 / 3 + 12);
+            stage.style.setProperty('--stage-h', stageH + 'px');
+            pyramid.style.setProperty('--stage-h', stageH + 'px');
+            return {
+                near: Math.round(cardW * 0.5),
+                far: Math.round(cardW * 0.92),
+                exit: Math.round(cardW * 1.18)
+            };
+        }
+
+        function slotStyle(pos, m) {
+            if (pos === 0) return { x: 0, s: 1, b: 1, o: 1, z: 30 };
+            if (pos === 1) return { x: m.near, s: 0.84, b: 0.75, o: 1, z: 20 };
+            if (pos === 2) return { x: m.far, s: 0.68, b: 0.58, o: 0.72, z: 12 };
+            if (pos === count - 1) return { x: -m.near, s: 0.84, b: 0.75, o: 1, z: 20 };
+            if (pos === count - 2) return { x: -m.far, s: 0.68, b: 0.58, o: 0.72, z: 12 };
+            if (pos === count - 3) return { x: -m.exit, s: 0.6, b: 0.5, o: 0, z: 0 };
+            return { x: m.exit, s: 0.6, b: 0.5, o: 0, z: 0 };
+        }
+
+        function render(animate) {
+            const m = metrics();
+            cards.forEach((card, i) => {
+                const pos = placeOf(i, index);
+                const prev = previousOffset[i];
+                const style = slotStyle(pos, m);
+                const wrapped = prev === count - 3 && pos !== count - 2 && pos !== count - 3 && pos !== count - 1;
+                const instant = !animate || reduceMotion || wrapped;
+                if (instant) card.classList.add('is-instant');
+                card.style.setProperty('--x', style.x + 'px');
+                card.style.setProperty('--s', String(style.s));
+                card.style.setProperty('--b', String(style.b));
+                card.style.setProperty('--o', String(style.o));
+                card.style.setProperty('--z', String(style.z));
+                card.setAttribute('aria-hidden', pos === 0 ? 'false' : 'true');
+                previousOffset[i] = pos;
+                if (instant) {
+                    card.getBoundingClientRect();
+                    requestAnimationFrame(() => card.classList.remove('is-instant'));
+                }
+            });
+            dots.forEach((dot, i) => {
+                const on = i === index;
+                dot.classList.toggle('is-active', on);
+                if (on) dot.setAttribute('aria-current', 'true');
+                else dot.removeAttribute('aria-current');
+            });
+        }
+
+        function goTo(next) {
+            index = (next + count) % count;
+            render(true);
+            restart();
+        }
+
+        function stop() {
+            if (timer) {
+                clearInterval(timer);
+                timer = null;
+            }
+        }
+
+        function start() {
+            if (reduceMotion || document.hidden || hovering) return;
+            stop();
+            timer = setInterval(() => {
+                index = (index + 1) % count;
+                render(true);
+            }, INTERVAL);
+        }
+
+        function restart() {
+            stop();
+            start();
+        }
+
+        pyramid.querySelector('[data-pyramid-prev]').addEventListener('click', () => goTo(index - 1));
+        pyramid.querySelector('[data-pyramid-next]').addEventListener('click', () => goTo(index + 1));
+
+        pyramid.addEventListener('mouseenter', () => {
+            hovering = true;
+            stop();
+        });
+        pyramid.addEventListener('mouseleave', () => {
+            hovering = false;
+            start();
+        });
+
+        let tracking = false;
+        let dragging = false;
+        let pointerId = null;
+        let startX = 0;
+        let startY = 0;
+        pyramid.addEventListener('pointerdown', (event) => {
+            if (event.pointerType === 'mouse' && event.button !== 0) return;
+            if (event.target.closest('.pyramid-nav, .pyramid-dot')) return;
+            tracking = true;
+            dragging = false;
+            pointerId = event.pointerId;
+            startX = event.clientX;
+            startY = event.clientY;
+        });
+        pyramid.addEventListener('pointermove', (event) => {
+            if (!tracking || event.pointerId !== pointerId) return;
+            const dx = event.clientX - startX;
+            const dy = event.clientY - startY;
+            if (!dragging) {
+                if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) {
+                    tracking = false;
+                    return;
+                }
+                if (Math.abs(dx) < 8) return;
+                dragging = true;
+                pyramid.setPointerCapture(event.pointerId);
+            }
+        });
+        function endDrag(event) {
+            if (!tracking || event.pointerId !== pointerId) return;
+            const dx = event.clientX - startX;
+            tracking = false;
+            pointerId = null;
+            if (dragging && Math.abs(dx) > 36) goTo(index + (dx < 0 ? 1 : -1));
+            dragging = false;
+        }
+        pyramid.addEventListener('pointerup', endDrag);
+        pyramid.addEventListener('pointercancel', endDrag);
+
+        window.addEventListener('resize', () => render(false));
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) stop();
+            else start();
+        });
+
+        render(false);
+        start();
+    }
+
 }
 
 if (document.readyState === 'loading') {
