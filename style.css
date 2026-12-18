@@ -1256,7 +1256,7 @@ footer {
     border-top: 1px solid var(--color-gold);
 }
 
-/* Five community logos, equal size. One line when the column is wide enough. */
+/* Community logos, equal size. One line when the column is wide enough. */
 .hero-trusted-logos {
     container-type: inline-size;
     container-name: trusted;
@@ -1270,8 +1270,8 @@ footer {
 }
 
 .hero-trusted-logos .logo-row img {
-    flex: 0 0 calc((100% - 2rem) / 5);
-    width: calc((100% - 2rem) / 5);
+    flex: 0 0 calc((100% - 2.5rem) / 6);
+    width: calc((100% - 2.5rem) / 6);
     height: auto;
     aspect-ratio: 400 / 180;
     object-fit: contain;
@@ -1281,7 +1281,8 @@ footer {
 }
 
 .freedom-logo,
-.brookdale-logo {
+.brookdale-logo,
+.westminster-logo {
     background: #ffffff;
     box-sizing: border-box;
     padding: 4px 6px;
@@ -1389,7 +1390,8 @@ footer {
 
     .hero-trusted-logos .logo-row img,
     .hero-trusted-logos img.freedom-logo,
-    .hero-trusted-logos img.brookdale-logo {
+    .hero-trusted-logos img.brookdale-logo,
+    .hero-trusted-logos img.westminster-logo {
         flex: 0 0 calc((100% - 1rem) / 3);
         width: calc((100% - 1rem) / 3) !important;
         height: auto !important;
