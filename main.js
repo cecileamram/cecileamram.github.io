@@ -154,8 +154,10 @@ function initApp() {
             const val = e.target.value;
             if (val === 'pilot') {
                 homeSubmitBtn.innerText = 'Request Free Intro Pilot →';
-            } else if (val === 'sur-mesure' || val === 'discovery') {
-                homeSubmitBtn.innerText = 'Choose Your Experience ($225) →';
+            } else if (val === 'sur-mesure') {
+                homeSubmitBtn.innerText = 'Choose Your Experience ($405) →';
+            } else if (val === 'discovery') {
+                homeSubmitBtn.innerText = 'Book French Discovery →';
             } else if (val === 'tour') {
                 homeSubmitBtn.innerText = 'Book Grand Tour Series →';
             } else if (val === 'celebration') {
